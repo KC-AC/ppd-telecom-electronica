@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "[\n  {\n    \"disc\": \"9\",\n    \"discName\": \"Fundamentos de las Comunicaciones\",\n    \"subj\": \"\",\n    \"subjName\": \"\",\n    \"totalH\": \"96\",\n    \"labH\": \"96\",\n    \"y1\": \"2\",\n    \"y2\": \"\",\n    \"y3\": \"\",\n    \"y4\": \"\",\n    \"y5\": \"48\",\n    \"y6\": \"48\"\n  },\n  {\n    \"disc\": \"9,1\",\n    \"discName\": \"Fundamentos de las Comunicaciones I\",\n    \"subj\": \"\",\n    \"subjName\": \"\",\n    \"totalH\": \"48\",\n    \"labH\": \"48\",\n    \"y1\": \"1\",\n    \"y2\": \"\",\n    \"y3\": \"\",\n    \"y4\": \"\",\n    \"y5\": \"48\",\n    \"y6\": \"\"\n  },\n  {\n    \"disc\": \"9,2\",\n    \"discName\": \"Fundamentos de las Comunicaciones II\",\n    \"subj\": \"\",\n    \"subjName\": \"\",\n    \"totalH\": \"48\",\n    \"labH\": \"48\",\n    \"y1\": \"1\",\n    \"y2\": \"\",\n    \"y3\": \"\",\n    \"y4\": \"\",\n    \"y5\": \"\",\n    \"y6\": \"48\"\n  },\n  {\n    \"disc\": \"10\",\n    \"discName\": \"Redes de Telecomunicaciones\",\n    \"subj\": \"\",\n    \"subjName\": \"\",\n    \"totalH\": \"120\",\n    \"labH\": \"120\",\n    \"y1\": \"3\",\n    \"y2\": \"\",\n    \"y3\": \"\",\n    \"y4\": \"\",\n    \"y5\": \"40\",\n    \"y6\": \"80\"\n  },\n  {\n    \"disc\": \"10,1\",\n    \"discName\": \"Redes de Telecomunicaciones I\",\n    \"subj\": \"\",\n    \"subjName\": \"\",\n    \"totalH\": \"40\",\n    \"labH\": \"40\",\n    \"y1\": \"1\",\n    \"y2\": \"\",\n    \"y3\": \"\",\n    \"y4\": \"\",\n    \"y5\": \"40\",\n    \"y6\": \"\"\n  },\n  {\n    \"disc\": \"10,2\",\n    \"discName\": \"Redes de Telecomunicaciones II\",\n    \"subj\": \"\",\n    \"subjName\": \"\",\n    \"totalH\": \"40\",\n    \"labH\": \"40\",\n    \"y1\": \"1\",\n    \"y2\": \"\",\n    \"y3\": \"\",\n    \"y4\": \"\",\n    \"y5\": \"\",\n    \"y6\": \"40\"\n  },\n  {\n    \"disc\": \"10,3\",\n    \"discName\": \"Redes de Telecomunicaciones III\",\n    \"subj\": \"\",\n    \"subjName\": \"\",\n    \"totalH\": \"40\",\n    \"labH\": \"40\",\n    \"y1\": \"1\",\n    \"y2\": \"\",\n    \"y3\": \"\",\n    \"y4\": \"\",\n    \"y5\": \"\",\n    \"y6\": \"40\"\n  },\n  {\n    \"disc\": \"11\",\n    \"discName\": \"Sistemas de Radiocomunicaciones\",\n    \"subj\": \"\",\n    \"subjName\": \"\",\n    \"totalH\": \"144\",\n    \"labH\": \"144\",\n    \"y1\": \"1\",\n    \"y2\": \"\",\n    \"y3\": \"\",\n    \"y4\": \"\",\n    \"y5\": \"104\",\n    \"y6\": \"40\"\n  },\n  {\n    \"disc\": \"11,1\",\n    \"discName\": \"Fundamentos de Televisión\",\n    \"subj\": \"\",\n    \"subjName\": \"\",\n    \"totalH\": \"24\",\n    \"labH\": \"24\",\n    \"y1\": \"\",\n    \"y2\": \"\",\n    \"y3\": \"\",\n    \"y4\": \"\",\n    \"y5\": \"24\",\n    \"y6\": \"\"\n  },\n  {\n    \"disc\": \"11,2\",\n    \"discName\": \"Electrodinámica y Radiopropagación\",\n    \"subj\": \"\",\n    \"subjName\": \"\",\n    \"totalH\": \"40\",\n    \"labH\": \"40\",\n    \"y1\": \"\",\n    \"y2\": \"\",\n    \"y3\": \"\",\n    \"y4\": \"\",\n    \"y5\": \"40\",\n    \"y6\": \"\"\n  },\n  {\n    \"disc\": \"11,3\",\n    \"discName\": \"Líneas de Transmisión y Antenas\",\n    \"subj\": \"\",\n    \"subjName\": \"\",\n    \"totalH\": \"40\",\n    \"labH\": \"40\",\n    \"y1\": \"\",\n    \"y2\": \"\",\n    \"y3\": \"\",\n    \"y4\": \"\",\n    \"y5\": \"40\",\n    \"y6\": \"\"\n  },\n  {\n    \"disc\": \"11,4\",\n    \"discName\": \"Radioelectrónica\",\n    \"subj\": \"\",\n    \"subjName\": \"\",\n    \"totalH\": \"40\",\n    \"labH\": \"40\",\n    \"y1\": \"1\",\n    \"y2\": \"\",\n    \"y3\": \"\",\n    \"y4\": \"\",\n    \"y5\": \"\",\n    \"y6\": \"40\"\n  },\n  {\n    \"disc\": \"12\",\n    \"discName\": \"Telecomunicaciones y Electrónica\",\n    \"subj\": \"\",\n    \"subjName\": \"\",\n    \"totalH\": \"362\",\n    \"labH\": \"32\",\n    \"y1\": \"5\",\n    \"y2\": \"20\",\n    \"y3\": \"52\",\n    \"y4\": \"24\",\n    \"y5\": \"30\",\n    \"y6\": \"36\"\n  },\n  {\n    \"disc\": \"12,1\",\n    \"discName\": \"Economía Empresarial\",\n    \"subj\": \"\",\n    \"subjName\": \"\",\n    \"totalH\": \"32\",\n    \"labH\": \"32\",\n    \"y1\": \"\",\n    \"y2\": \"\",\n    \"y3\": \"\",\n    \"y4\": \"32\",\n    \"y5\": \"\",\n    \"y6\": \"\"\n  }\n]",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1775837020,
+  "id": "20260411000216d8cf73af90b84981",
+  "model": "glm-4.6v",
+  "object": "chat.completion",
+  "request_id": "20260411000216d8cf73af90b84981",
+  "usage": {
+    "completion_tokens": 1323,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 2801,
+    "prompt_tokens_details": {
+      "cached_tokens": 5
+    },
+    "total_tokens": 4124
+  }
+}

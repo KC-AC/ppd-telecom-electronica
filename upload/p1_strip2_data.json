@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "```json\n[\n  {\n    \"disc\": 1,\n    \"discName\": \"Marxismo Leninismo\",\n    \"subj\": 1,\n    \"subjName\": \"Marxismo Leninismo\",\n    \"totalH\": 84,\n    \"labH\": null,\n    \"practH\": null,\n    \"investH\": null,\n    \"y1\": 84,\n    \"y2\": null,\n    \"y3\": null,\n    \"y4\": null,\n    \"y5\": null,\n    \"y6\": null\n  },\n  {\n    \"disc\": 1,\n    \"discName\": \"Marxismo Leninismo\",\n    \"subj\": 1.1,\n    \"subjName\": \"Filosofía y Sociedad\",\n    \"totalH\": 32,\n    \"labH\": null,\n    \"practH\": null,\n    \"investH\": null,\n    \"y1\": 32,\n    \"y2\": null,\n    \"y3\": null,\n    \"y4\": null,\n    \"y5\": null,\n    \"y6\": null\n  },\n  {\n    \"disc\": 1,\n    \"discName\": \"Marxismo Leninismo\",\n    \"subj\": 1.2,\n    \"subjName\": \"Economía Política\",\n    \"totalH\": 32,\n    \"labH\": null,\n    \"practH\": null,\n    \"investH\": null,\n    \"y1\": 32,\n    \"y2\": null,\n    \"y3\": null,\n    \"y4\": null,\n    \"y5\": null,\n    \"y6\": null\n  }\n]\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1775836706,
+  "id": "20260410235811eb99894ace704225",
+  "model": "glm-4.6v",
+  "object": "chat.completion",
+  "request_id": "20260410235811eb99894ace704225",
+  "usage": {
+    "completion_tokens": 357,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 2817,
+    "prompt_tokens_details": {
+      "cached_tokens": 5
+    },
+    "total_tokens": 3174
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "[\n  {\n    \"disc\": \"8\",\n    \"discName\": \"Electrónica\",\n    \"subj\": \"8\",\n    \"subjName\": \"Electrónica\",\n    \"totalH\": 200,\n    \"labH\": null,\n    \"y1\": null,\n    \"y2\": null,\n    \"y3\": 40,\n    \"y4\": 128,\n    \"y5\": 32,\n    \"y6\": null\n  },\n  {\n    \"disc\": \"8\",\n    \"discName\": \"Electrónica\",\n    \"subj\": \"8,1\",\n    \"subjName\": \"Electrónica Analógica I\",\n    \"totalH\": 40,\n    \"labH\": null,\n    \"y1\": null,\n    \"y2\": null,\n    \"y3\": 40,\n    \"y4\": null,\n    \"y5\": null,\n    \"y6\": null\n  },\n  {\n    \"disc\": \"8\",\n    \"discName\": \"Electrónica\",\n    \"subj\": \"8,2\",\n    \"subjName\": \"Electrónica Analógica II\",\n    \"totalH\": 32,\n    \"labH\": null,\n    \"y1\": null,\n    \"y2\": null,\n    \"y3\": null,\n    \"y4\": 32,\n    \"y5\": null,\n    \"y6\": null\n  },\n  {\n    \"disc\": \"8\",\n    \"discName\": \"Electrónica\",\n    \"subj\": \"8,3\",\n    \"subjName\": \"Electrónica Digital I\",\n    \"totalH\": 32,\n    \"labH\": null,\n    \"y1\": null,\n    \"y2\": null,\n    \"y3\": null,\n    \"y4\": 32,\n    \"y5\": null,\n    \"y6\": null\n  },\n  {\n    \"disc\": \"8\",\n    \"discName\": \"Electrónica\",\n    \"subj\": \"8,4\",\n    \"subjName\": \"Electrónica Digital II\",\n    \"totalH\": 32,\n    \"labH\": null,\n    \"y1\": null,\n    \"y2\": null,\n    \"y3\": null,\n    \"y4\": 32,\n    \"y5\": null,\n    \"y6\": null\n  },\n  {\n    \"disc\": \"8\",\n    \"discName\": \"Electrónica\",\n    \"subj\": \"8,5\",\n    \"subjName\": \"Microcontroladores\",\n    \"totalH\": 32,\n    \"labH\": null,\n    \"y1\": null,\n    \"y2\": null,\n    \"y3\": null,\n    \"y4\": 32,\n    \"y5\": null,\n    \"y6\": null\n  },\n  {\n    \"disc\": \"8\",\n    \"discName\": \"Electrónica\",\n    \"subj\": \"8,6\",\n    \"subjName\": \"Instrumentación Electrónica\",\n    \"totalH\": 32,\n    \"labH\": null,\n    \"y1\": null,\n    \"y2\": null,\n    \"y3\": null,\n    \"y4\": null,\n    \"y5\": 32,\n    \"y6\": null\n  }\n]",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1775836932,
+  "id": "20260411000138fa4e758221434e59",
+  "model": "glm-4.6v",
+  "object": "chat.completion",
+  "request_id": "20260411000138fa4e758221434e59",
+  "usage": {
+    "completion_tokens": 703,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 2801,
+    "prompt_tokens_details": {
+      "cached_tokens": 5
+    },
+    "total_tokens": 3504
+  }
+}

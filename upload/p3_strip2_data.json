@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "```json\n[\n  {\n    \"disc\": \"9\",\n    \"discName\": \"Fundamentos de las Comunicaciones\",\n    \"subj\": \"\",\n    \"subjName\": \"\",\n    \"totalH\": \"24\",\n    \"labH\": \"24\",\n    \"y1\": \"\",\n    \"y2\": \"\",\n    \"y3\": \"\",\n    \"y4\": \"\",\n    \"y5\": \"\",\n    \"y6\": \"24\"\n  },\n  {\n    \"disc\": \"9,3\",\n    \"discName\": \"Procesamiento Digital de señales\",\n    \"subj\": \"\",\n    \"subjName\": \"\",\n    \"totalH\": \"24\",\n    \"labH\": \"24\",\n    \"y1\": \"\",\n    \"y2\": \"\",\n    \"y3\": \"\",\n    \"y4\": \"\",\n    \"y5\": \"\",\n    \"y6\": \"24\"\n  },\n  {\n    \"disc\": \"\",\n    \"discName\": \"\",\n    \"subj\": \"\",\n    \"subjName\": \"\",\n    \"totalH\": \"\",\n    \"labH\": \"\",\n    \"y1\": \"\",\n    \"y2\": \"\",\n    \"y3\": \"\",\n    \"y4\": \"\",\n    \"y5\": \"\",\n    \"y6\": \"\"\n  },\n  {\n    \"disc\": \"11\",\n    \"discName\": \"Sistemas de Radiocomunicaciones\",\n    \"subj\": \"\",\n    \"subjName\": \"\",\n    \"totalH\": \"24\",\n    \"labH\": \"24\",\n    \"y1\": \"\",\n    \"y2\": \"\",\n    \"y3\": \"\",\n    \"y4\": \"\",\n    \"y5\": \"\",\n    \"y6\": \"24\"\n  },\n  {\n    \"disc\": \"11,5\",\n    \"discName\": \"Sistemas de Comunicaciones Móviles\",\n    \"subj\": \"\",\n    \"subjName\": \"\",\n    \"totalH\": \"24\",\n    \"labH\": \"24\",\n    \"y1\": \"\",\n    \"y2\": \"\",\n    \"y3\": \"\",\n    \"y4\": \"\",\n    \"y5\": \"\",\n    \"y6\": \"24\"\n  },\n  {\n    \"disc\": \"\",\n    \"discName\": \"\",\n    \"subj\": \"\",\n    \"subjName\": \"\",\n    \"totalH\": \"\",\n    \"labH\": \"\",\n    \"y1\": \"\",\n    \"y2\": \"\",\n    \"y3\": \"\",\n    \"y4\": \"\",\n    \"y5\": \"\",\n    \"y6\": \"\"\n  },\n  {\n    \"disc\": \"12\",\n    \"discName\": \"Telecomunicaciones y Electrónica\",\n    \"subj\": \"\",\n    \"subjName\": \"\",\n    \"totalH\": \"24\",\n    \"labH\": \"24\",\n    \"y1\": \"\",\n    \"y2\": \"\",\n    \"y3\": \"\",\n    \"y4\": \"\",\n    \"y5\": \"\",\n    \"y6\": \"24\"\n  },\n  {\n    \"disc\": \"12,8\",\n    \"discName\": \"Metodología de la Investigación\",\n    \"subj\": \"\",\n    \"subjName\": \"\",\n    \"totalH\": \"24\",\n    \"labH\": \"24\",\n    \"y1\": \"\",\n    \"y2\": \"\",\n    \"y3\": \"\",\n    \"y4\": \"\",\n    \"y5\": \"\",\n    \"y6\": \"24\"\n  }\n]\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1775837080,
+  "id": "20260411000405f7b6d558db4b4d41",
+  "model": "glm-4.6v",
+  "object": "chat.completion",
+  "request_id": "20260411000405f7b6d558db4b4d41",
+  "usage": {
+    "completion_tokens": 706,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 2801,
+    "prompt_tokens_details": {
+      "cached_tokens": 5
+    },
+    "total_tokens": 3507
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "[\n  {\n    \"disc\": 5.2,\n    \"discName\": \"Fisica II\",\n    \"subj\": 48,\n    \"subjName\": 48,\n    \"totalH\": 1,\n    \"labH\": 48\n  },\n  {\n    \"disc\": 5.3,\n    \"discName\": \"Fisica III\",\n    \"subj\": 32,\n    \"subjName\": 32,\n    \"totalH\": 1,\n    \"practH\": 32\n  },\n  {\n    \"disc\": 6,\n    \"discName\": \"Programación\",\n    \"subj\": 64,\n    \"subjName\": 64,\n    \"totalH\": 64\n  },\n  {\n    \"disc\": 6.1,\n    \"discName\": \"Programación I\",\n    \"subj\": 32,\n    \"subjName\": 32,\n    \"totalH\": 32\n  },\n  {\n    \"disc\": 6.2,\n    \"discName\": \"Programación II\",\n    \"subj\": 32,\n    \"subjName\": 32,\n    \"totalH\": 32\n  },\n  {\n    \"disc\": 7,\n    \"discName\": \"Circuitos Eléctricos\",\n    \"subj\": 80,\n    \"subjName\": 80,\n    \"totalH\": 2,\n    \"investH\": 80\n  },\n  {\n    \"disc\": 7.1,\n    \"discName\": \"Circuitos Eléctricos I\",\n    \"subj\": 40,\n    \"subjName\": 40,\n    \"totalH\": 1,\n    \"investH\": 40\n  },\n  {\n    \"disc\": 7.2,\n    \"discName\": \"Circuitos Eléctricos II\",\n    \"subj\": 40,\n    \"subjName\": 40,\n    \"totalH\": 1,\n    \"investH\": 40\n  }\n]",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1775836773,
+  "id": "20260410235910e1ebe4aa79384d7a",
+  "model": "glm-4.6v",
+  "object": "chat.completion",
+  "request_id": "20260410235910e1ebe4aa79384d7a",
+  "usage": {
+    "completion_tokens": 428,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 2817,
+    "prompt_tokens_details": {
+      "cached_tokens": 5
+    },
+    "total_tokens": 3245
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "[\n  {\n    \"disc\": \"6\",\n    \"discName\": \"Programación\",\n    \"subj\": \"\",\n    \"subjName\": \"\",\n    \"totalH\": \"24\",\n    \"labH\": \"\",\n    \"y1\": \"\",\n    \"y2\": \"\",\n    \"y3\": \"24\",\n    \"y4\": \"\",\n    \"y5\": \"\",\n    \"y6\": \"\"\n  },\n  {\n    \"disc\": \"6,3\",\n    \"discName\": \"Bases de Datos\",\n    \"subj\": \"\",\n    \"subjName\": \"\",\n    \"totalH\": \"24\",\n    \"labH\": \"\",\n    \"y1\": \"\",\n    \"y2\": \"\",\n    \"y3\": \"24\",\n    \"y4\": \"\",\n    \"y5\": \"\",\n    \"y6\": \"\"\n  },\n  {\n    \"disc\": \"8\",\n    \"discName\": \"Electrónica\",\n    \"subj\": \"\",\n    \"subjName\": \"\",\n    \"totalH\": \"32\",\n    \"labH\": \"\",\n    \"y1\": \"\",\n    \"y2\": \"\",\n    \"y3\": \"\",\n    \"y4\": \"\",\n    \"y5\": \"32\",\n    \"y6\": \"\"\n  },\n  {\n    \"disc\": \"8,7\",\n    \"discName\": \"Dispositivos Integrados Programables\",\n    \"subj\": \"\",\n    \"subjName\": \"\",\n    \"totalH\": \"32\",\n    \"labH\": \"\",\n    \"y1\": \"\",\n    \"y2\": \"\",\n    \"y3\": \"\",\n    \"y4\": \"\",\n    \"y5\": \"32\",\n    \"y6\": \"\"\n  }\n]",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1775837042,
+  "id": "2026041100034396e7527249294d64",
+  "model": "glm-4.6v",
+  "object": "chat.completion",
+  "request_id": "2026041100034396e7527249294d64",
+  "usage": {
+    "completion_tokens": 349,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 2801,
+    "prompt_tokens_details": {
+      "cached_tokens": 4
+    },
+    "total_tokens": 3150
+  }
+}

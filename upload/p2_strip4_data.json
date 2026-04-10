@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "```json\n[\n  {\n    \"disc\": \"13.2\",\n    \"discName\": \"Español Básico\",\n    \"subj\": \"\",\n    \"subjName\": \"\",\n    \"totalH\": \"32\",\n    \"labH\": \"32\",\n    \"y1\": \"1\",\n    \"y2\": \"32\",\n    \"y3\": \"\",\n    \"y4\": \"\",\n    \"y5\": \"\",\n    \"y6\": \"\"\n  },\n  {\n    \"disc\": \"13.3\",\n    \"discName\": \"Historia Básica\",\n    \"subj\": \"\",\n    \"subjName\": \"\",\n    \"totalH\": \"32\",\n    \"labH\": \"32\",\n    \"y1\": \"1\",\n    \"y2\": \"32\",\n    \"y3\": \"\",\n    \"y4\": \"\",\n    \"y5\": \"\",\n    \"y6\": \"\"\n  }\n]\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1775837032,
+  "id": "202604110003442ebdde573b0e4c7f",
+  "model": "glm-4.6v",
+  "object": "chat.completion",
+  "request_id": "202604110003442ebdde573b0e4c7f",
+  "usage": {
+    "completion_tokens": 192,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 2801,
+    "prompt_tokens_details": {
+      "cached_tokens": 5
+    },
+    "total_tokens": 2993
+  }
+}

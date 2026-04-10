@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "```json\n[\n  {\n    \"disc\": 1,\n    \"discName\": \"Economia Politica\",\n    \"subj\": 2,\n    \"subjName\": \"\",\n    \"totalH\": 32,\n    \"labH\": 32,\n    \"practH\": 32\n  },\n  {\n    \"disc\": 1,\n    \"discName\": \"Teoria Sociopolitica\",\n    \"subj\": 3,\n    \"subjName\": \"\",\n    \"totalH\": 20,\n    \"labH\": 20,\n    \"practH\": 20\n  },\n  {\n    \"disc\": 2,\n    \"discName\": \"Historia de Cuba\",\n    \"subj\": null,\n    \"subjName\": \"\",\n    \"totalH\": 28,\n    \"labH\": 28,\n    \"practH\": 28\n  },\n  {\n    \"disc\": 2,\n    \"discName\": \"Historia de Cuba\",\n    \"subj\": 1,\n    \"subjName\": \"\",\n    \"totalH\": 28,\n    \"labH\": 28,\n    \"practH\": 28\n  },\n  {\n    \"disc\": 3,\n    \"discName\": \"Preparacion para la Defensa\",\n    \"subj\": null,\n    \"subjName\": \"\",\n    \"totalH\": 36,\n    \"labH\": 36,\n    \"investH\": 36\n  },\n  {\n    \"disc\": 3,\n    \"discName\": \"Seguridad y Defensa Nacional\",\n    \"subj\": 1,\n    \"subjName\": \"\",\n    \"totalH\": 36,\n    \"labH\": 36,\n    \"investH\": 36\n  },\n  {\n    \"disc\": 4,\n    \"discName\": \"Matematica Superior\",\n    \"subj\": null,\n    \"subjName\": \"\",\n    \"totalH\": 238,\n    \"labH\": 238,\n    \"y3\": 3,\n    \"y4\": 48,\n    \"y5\": 126,\n    \"y6\": 64\n  },\n  {\n    \"disc\": 4,\n    \"discName\": \"Matematica I\",\n    \"subj\": 1,\n    \"subjName\": \"\",\n    \"totalH\": 48,\n    \"labH\": 48,\n    \"y3\": 1,\n    \"y4\": 48\n  },\n  {\n    \"disc\": 4,\n    \"discName\": \"Matematica II\",\n    \"subj\": 2,\n    \"subjName\": \"\",\n    \"totalH\": 48,\n    \"labH\": 48,\n    \"y3\": 1,\n    \"y5\": 48\n  },\n  {\n    \"disc\": 4,\n    \"discName\": \"Matematica III\",\n    \"subj\": 3,\n    \"subjName\": \"\",\n    \"totalH\": 48,\n    \"labH\": 48,\n    \"y3\": 1,\n    \"y5\": 48\n  },\n  {\n    \"disc\": 4,\n    \"discName\": \"Matematica Numerica\",\n    \"subj\": 4,\n    \"subjName\": \"\",\n    \"totalH\": 32,\n    \"labH\": 32,\n    \"y6\": 32\n  },\n  {\n    \"disc\": 4,\n    \"discName\": \"Probabilidades y Estadistica\",\n    \"subj\": 5,\n    \"subjName\": \"\",\n    \"totalH\": 30,\n    \"labH\": 30,\n    \"y5\": 30\n  },\n  {\n    \"disc\": 4,\n    \"discName\": \"Variable Compleja y Calculo Operacional\",\n    \"subj\": 6,\n    \"subjName\": \"\",\n    \"totalH\": 32,\n    \"labH\": 32,\n    \"y6\": 32\n  },\n  {\n    \"disc\": 5,\n    \"discName\": \"Fisica General\",\n    \"subj\": null,\n    \"subjName\": \"\",\n    \"totalH\": 128,\n    \"labH\": 128,\n    \"y3\": 3,\n    \"y5\": 96,\n    \"y6\": 32\n  },\n  {\n    \"disc\": 5,\n    \"discName\": \"Fisica I\",\n    \"subj\": 1,\n    \"subjName\": \"\",\n    \"totalH\": 48,\n    \"labH\": 48,\n    \"y3\": 1,\n    \"y5\": 48\n  }\n]\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1775836750,
+  "id": "202604102358268331ac5763df469b",
+  "model": "glm-4.6v",
+  "object": "chat.completion",
+  "request_id": "202604102358268331ac5763df469b",
+  "usage": {
+    "completion_tokens": 982,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 2817,
+    "prompt_tokens_details": {
+      "cached_tokens": 5
+    },
+    "total_tokens": 3799
+  }
+}
