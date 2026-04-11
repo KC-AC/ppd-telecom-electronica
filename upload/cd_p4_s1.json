@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "[\n  {\n    \"disc\": \"BLOQUE OPTATIVO/ELECTIVO\",\n    \"discName\": \"BLOQUE OPTATIVO/ELECTIVO\",\n    \"subj\": \"\",\n    \"subjName\": \"\",\n    \"totalH\": 240,\n    \"labH\": \"\",\n    \"y1\": 32,\n    \"y2\": 0,\n    \"y3\": 48,\n    \"y4\": 160,\n    \"y5\": \"\"\n  },\n  {\n    \"disc\": \"BLOQUE OPTATIVO/ELECTIVO\",\n    \"discName\": \"BLOQUE OPTATIVO/ELECTIVO\",\n    \"subj\": \"Electiva I\",\n    \"subjName\": \"Electiva I\",\n    \"totalH\": 32,\n    \"labH\": \"\",\n    \"y1\": 32,\n    \"y2\": \"\",\n    \"y3\": \"\",\n    \"y4\": \"\",\n    \"y5\": \"\"\n  },\n  {\n    \"disc\": \"BLOQUE OPTATIVO/ELECTIVO\",\n    \"discName\": \"BLOQUE OPTATIVO/ELECTIVO\",\n    \"subj\": \"Optativa I\",\n    \"subjName\": \"Sistemas Digitales Avanzados, Sistemas con Microprocesadores, Aplicaciones Web\",\n    \"totalH\": 48,\n    \"labH\": \"\",\n    \"y1\": \"\",\n    \"y2\": \"\",\n    \"y3\": 48,\n    \"y4\": \"\",\n    \"y5\": \"\"\n  },\n  {\n    \"disc\": \"BLOQUE OPTATIVO/ELECTIVO\",\n    \"discName\": \"BLOQUE OPTATIVO/ELECTIVO\",\n    \"subj\": \"Optativa II\",\n    \"subjName\": \"Procesamiento Digital de Video e Imágenes, Sistemas de Comunicaciones Inalámbricas\",\n    \"totalH\": 64,\n    \"labH\": \"\",\n    \"y1\": \"\",\n    \"y2\": \"\",\n    \"y3\": \"\",\n    \"y4\": 64,\n    \"y5\": \"\"\n  },\n  {\n    \"disc\": \"BLOQUE OPTATIVO/ELECTIVO\",\n    \"discName\": \"BLOQUE OPTATIVO/ELECTIVO\",\n    \"subj\": \"Optativa III\",\n    \"subjName\": \"Virtualización de Redes, Gestión y Seguridad de Redes, Sistemas de Audio y Receptor de Televisión\",\n    \"totalH\": 48,\n    \"labH\": \"\",\n    \"y1\": \"\",\n    \"y2\": \"\",\n    \"y3\": \"\",\n    \"y4\": 48,\n    \"y5\": \"\"\n  }\n]",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1775924499,
+  "id": "202604120021120a6566ade0ad4f65",
+  "model": "glm-4.6v",
+  "object": "chat.completion",
+  "request_id": "202604120021120a6566ade0ad4f65",
+  "usage": {
+    "completion_tokens": 563,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 2793,
+    "prompt_tokens_details": {
+      "cached_tokens": 4
+    },
+    "total_tokens": 3356
+  }
+}

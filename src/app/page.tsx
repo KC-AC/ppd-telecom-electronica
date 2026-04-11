@@ -8,6 +8,7 @@ import DashboardView from '@/components/DashboardView';
 import CurriculumBaseView from '@/components/CurriculumBaseView';
 import CurriculumPropioView from '@/components/CurriculumPropioView';
 import AnalisisView from '@/components/AnalisisView';
+import AnalisisCriticoView from '@/components/AnalisisCriticoView';
 import GestionView from '@/components/GestionView';
 import { cn } from '@/lib/utils';
 import { Menu } from 'lucide-react';
@@ -33,6 +34,8 @@ function AppContent() {
         return <CurriculumPropioView />;
       case 'analisis':
         return <AnalisisView />;
+      case 'analisis-critico':
+        return <AnalisisCriticoView />;
       case 'gestion':
         return <GestionView />;
       default:

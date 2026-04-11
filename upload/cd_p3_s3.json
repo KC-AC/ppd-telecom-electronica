@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "[\n  {\n    \"disc\": \"13,3\",\n    \"discName\": \"Proyecto de Ingeniería en Telecomunicaciones y Electrónica II\",\n    \"subj\": \"\",\n    \"subjName\": \"\",\n    \"totalH\": \"40\",\n    \"labH\": \"\",\n    \"y1\": \"\",\n    \"y2\": \"40\",\n    \"y3\": \"\",\n    \"y4\": \"40\",\n    \"y5\": \"\"\n  },\n  {\n    \"disc\": \"13,4\",\n    \"discName\": \"Proyecto de Ingeniería en Telecomunicaciones y Electrónica III\",\n    \"subj\": \"\",\n    \"subjName\": \"\",\n    \"totalH\": \"40\",\n    \"labH\": \"\",\n    \"y1\": \"\",\n    \"y2\": \"40\",\n    \"y3\": \"\",\n    \"y4\": \"\",\n    \"y5\": \"40\"\n  },\n  {\n    \"disc\": \"13,6\",\n    \"discName\": \"Proyecto de Ingeniería en Telecomunicaciones y Electrónica IV\",\n    \"subj\": \"\",\n    \"subjName\": \"\",\n    \"totalH\": \"80\",\n    \"labH\": \"\",\n    \"y1\": \"\",\n    \"y2\": \"80\",\n    \"y3\": \"\",\n    \"y4\": \"\",\n    \"y5\": \"80\"\n  },\n  {\n    \"disc\": \"13,7\",\n    \"discName\": \"Metodología de la Investigación\",\n    \"subj\": \"\",\n    \"subjName\": \"\",\n    \"totalH\": \"48\",\n    \"labH\": \"48\",\n    \"y1\": \"\",\n    \"y2\": \"\",\n    \"y3\": \"\",\n    \"y4\": \"\",\n    \"y5\": \"48\"\n  },\n  {\n    \"disc\": \"13,8\",\n    \"discName\": \"Herramientas Computacionales\",\n    \"subj\": \"\",\n    \"subjName\": \"\",\n    \"totalH\": \"32\",\n    \"labH\": \"32\",\n    \"y1\": \"\",\n    \"y2\": \"\",\n    \"y3\": \"32\",\n    \"y4\": \"\",\n    \"y5\": \"\"\n  }\n]",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1775924467,
+  "id": "20260412002049bc0c47f728d24af5",
+  "model": "glm-4.6v",
+  "object": "chat.completion",
+  "request_id": "20260412002049bc0c47f728d24af5",
+  "usage": {
+    "completion_tokens": 458,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 2641,
+    "prompt_tokens_details": {
+      "cached_tokens": 4
+    },
+    "total_tokens": 3099
+  }
+}

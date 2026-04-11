@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "```json\n[\n  {\n    \"disc\": \"7\",\n    \"discName\": \"Programación\",\n    \"subj\": \"\",\n    \"subjName\": \"\",\n    \"totalH\": \"104\",\n    \"labH\": \"\",\n    \"y1\": \"104\",\n    \"y2\": \"\",\n    \"y3\": \"\",\n    \"y4\": \"\",\n    \"y5\": \"\"\n  },\n  {\n    \"disc\": \"7.1\",\n    \"discName\": \"Programación I\",\n    \"subj\": \"\",\n    \"subjName\": \"\",\n    \"totalH\": \"52\",\n    \"labH\": \"\",\n    \"y1\": \"52\",\n    \"y2\": \"\",\n    \"y3\": \"\",\n    \"y4\": \"\",\n    \"y5\": \"\"\n  },\n  {\n    \"disc\": \"7.2\",\n    \"discName\": \"Programación II\",\n    \"subj\": \"\",\n    \"subjName\": \"\",\n    \"totalH\": \"52\",\n    \"labH\": \"\",\n    \"y1\": \"52\",\n    \"y2\": \"\",\n    \"y3\": \"\",\n    \"y4\": \"\",\n    \"y5\": \"\"\n  },\n  {\n    \"disc\": \"8\",\n    \"discName\": \"Circuitos Eléctricos\",\n    \"subj\": \"\",\n    \"subjName\": \"\",\n    \"totalH\": \"160\",\n    \"labH\": \"\",\n    \"y1\": \"\",\n    \"y2\": \"160\",\n    \"y3\": \"\",\n    \"y4\": \"\",\n    \"y5\": \"\"\n  },\n  {\n    \"disc\": \"8.1\",\n    \"discName\": \"Circuitos Eléctricos I\",\n    \"subj\": \"\",\n    \"subjName\": \"\",\n    \"totalH\": \"80\",\n    \"labH\": \"\",\n    \"y1\": \"\",\n    \"y2\": \"80\",\n    \"y3\": \"\",\n    \"y4\": \"\",\n    \"y5\": \"\"\n  },\n  {\n    \"disc\": \"8.2\",\n    \"discName\": \"Circuitos Eléctricos II\",\n    \"subj\": \"\",\n    \"subjName\": \"\",\n    \"totalH\": \"80\",\n    \"labH\": \"\",\n    \"y1\": \"\",\n    \"y2\": \"80\",\n    \"y3\": \"\",\n    \"y4\": \"\",\n    \"y5\": \"\"\n  },\n  {\n    \"disc\": \"9\",\n    \"discName\": \"Electrónica\",\n    \"subj\": \"\",\n    \"subjName\": \"\",\n    \"totalH\": \"400\",\n    \"labH\": \"\",\n    \"y1\": \"144\",\n    \"y2\": \"192\",\n    \"y3\": \"64\",\n    \"y4\": \"\",\n    \"y5\": \"\"\n  },\n  {\n    \"disc\": \"9.1\",\n    \"discName\": \"Electrónica Analógica I\",\n    \"subj\": \"\",\n    \"subjName\": \"\",\n    \"totalH\": \"80\",\n    \"labH\": \"\",\n    \"y1\": \"80\",\n    \"y2\": \"\",\n    \"y3\": \"\",\n    \"y4\": \"\",\n    \"y5\": \"\"\n  }\n]\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1775924263,
+  "id": "20260412001713be59b206d38f415f",
+  "model": "glm-4.6v",
+  "object": "chat.completion",
+  "request_id": "20260412001713be59b206d38f415f",
+  "usage": {
+    "completion_tokens": 664,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 2789,
+    "prompt_tokens_details": {
+      "cached_tokens": 4
+    },
+    "total_tokens": 3453
+  }
+}

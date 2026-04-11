@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "[\n  {\n    \"disc\": \"\",\n    \"discName\": \"Optativa IV: Proyecto de Investigación con salida en Electrónica, Proyecto de Investigación con salida en Sistemas de Telecomunicaciones\",\n    \"subj\": \"\",\n    \"subjName\": \"\",\n    \"totalH\": \"48\",\n    \"labH\": \"48\",\n    \"y1\": \"\",\n    \"y2\": \"\",\n    \"y3\": \"\",\n    \"y4\": \"\",\n    \"y5\": \"48\"\n  },\n  {\n    \"disc\": \"\",\n    \"discName\": \"TOTAL DE HORAS CURSOS OPTATIVOS/ELECTIVOS\",\n    \"subj\": \"\",\n    \"subjName\": \"\",\n    \"totalH\": \"240\",\n    \"labH\": \"240\",\n    \"y1\": \"\",\n    \"y2\": \"\",\n    \"y3\": \"32\",\n    \"y4\": \"0\",\n    \"y5\": \"48\"\n  },\n  {\n    \"disc\": \"\",\n    \"discName\": \"TOTAL DE EXAMENES FINALES POR AÑO\",\n    \"subj\": \"\",\n    \"subjName\": \"\",\n    \"totalH\": \"\",\n    \"labH\": \"\",\n    \"y1\": \"\",\n    \"y2\": \"\",\n    \"y3\": \"\",\n    \"y4\": \"\",\n    \"y5\": \"\"\n  },\n  {\n    \"disc\": \"\",\n    \"discName\": \"TOTAL DE TRABAJOS DE CURSO POR AÑO\",\n    \"subj\": \"\",\n    \"subjName\": \"\",\n    \"totalH\": \"\",\n    \"labH\": \"\",\n    \"y1\": \"\",\n    \"y2\": \"\",\n    \"y3\": \"\",\n    \"y4\": \"\",\n    \"y5\": \"\"\n  },\n  {\n    \"disc\": \"\",\n    \"discName\": \"TOTAL DE HORAS DEL CURRICULO POR FORMAS Y AÑOS\",\n    \"subj\": \"\",\n    \"subjName\": \"\",\n    \"totalH\": \"-3588\",\n    \"labH\": \"2976\",\n    \"y1\": \"724\",\n    \"y2\": \"\",\n    \"y3\": \"832\",\n    \"y4\": \"916\",\n    \"y5\": \"992\"\n  },\n  {\n    \"disc\": \"\",\n    \"discName\": \"TOTAL DE EXAMENES FINALES DEL CURRICULO POR AÑO\",\n    \"subj\": \"\",\n    \"subjName\": \"\",\n    \"totalH\": \"\",\n    \"labH\": \"\",\n    \"y1\": \"\",\n    \"y2\": \"\",\n    \"y3\": \"15\",\n    \"y4\": \"3\",\n    \"y5\": \"6\"\n  },\n  {\n    \"disc\": \"\",\n    \"discName\": \"TOTAL DE TRABAJOS DE CURSO DEL CURRICULO POR AÑO\",\n    \"subj\": \"\",\n    \"subjName\": \"\",\n    \"totalH\": \"\",\n    \"labH\": \"\",\n    \"y1\": \"\",\n    \"y2\": \"\",\n    \"y3\": \"3\",\n    \"y4\": \"1\",\n    \"y5\": \"1\"\n  }\n]",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1775924533,
+  "id": "2026041200214301bc9724cb4246df",
+  "model": "glm-4.6v",
+  "object": "chat.completion",
+  "request_id": "2026041200214301bc9724cb4246df",
+  "usage": {
+    "completion_tokens": 655,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 2793,
+    "prompt_tokens_details": {
+      "cached_tokens": 43
+    },
+    "total_tokens": 3448
+  }
+}

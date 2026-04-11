@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "```json\n[\n  {\n    \"disc\": \"13\",\n    \"discName\": \"Telecomunicaciones y Electrónica\",\n    \"subj\": \"\",\n    \"subjName\": \"\",\n    \"totalH\": 588,\n    \"labH\": 540,\n    \"y1\": 80,\n    \"y2\": 148,\n    \"y3\": 120,\n    \"y4\": 240,\n    \"y5\": null\n  },\n  {\n    \"disc\": \"13,1\",\n    \"discName\": \"\",\n    \"subj\": \"Economía Empresarial\",\n    \"subjName\": \"\",\n    \"totalH\": 48,\n    \"labH\": null,\n    \"y1\": null,\n    \"y2\": 48,\n    \"y3\": null,\n    \"y4\": null,\n    \"y5\": null\n  },\n  {\n    \"disc\": \"13,2\",\n    \"discName\": \"\",\n    \"subj\": \"Proyecto de Ingeniería en Telecomunicaciones y Electrónica I\",\n    \"subjName\": \"\",\n    \"totalH\": 80,\n    \"labH\": 80,\n    \"y1\": 80,\n    \"y2\": null,\n    \"y3\": null,\n    \"y4\": null,\n    \"y5\": null\n  },\n  {\n    \"disc\": \"13,3\",\n    \"discName\": \"\",\n    \"subj\": \"Proyecto de Ingeniería en Telecomunicaciones y Electrónica II\",\n    \"subjName\": \"\",\n    \"totalH\": 100,\n    \"labH\": 100,\n    \"y1\": null,\n    \"y2\": 100,\n    \"y3\": null,\n    \"y4\": null,\n    \"y5\": null\n  },\n  {\n    \"disc\": \"13,4\",\n    \"discName\": \"\",\n    \"subj\": \"Proyecto de Ingeniería en Telecomunicaciones y Electrónica III\",\n    \"subjName\": \"\",\n    \"totalH\": 120,\n    \"labH\": 120,\n    \"y1\": null,\n    \"y2\": null,\n    \"y3\": 120,\n    \"y4\": null,\n    \"y5\": null\n  },\n  {\n    \"disc\": \"13,5\",\n    \"discName\": \"\",\n    \"subj\": \"Trabajo de Diploma\",\n    \"subjName\": \"\",\n    \"totalH\": 240,\n    \"labH\": 240,\n    \"y1\": null,\n    \"y2\": null,\n    \"y3\": null,\n    \"y4\": null,\n    \"y5\": 240\n  },\n  {\n    \"disc\": \"\",\n    \"discName\": \"\",\n    \"subj\": \"\",\n    \"subjName\": \"\",\n    \"totalH\": null,\n    \"labH\": null,\n    \"y1\": null,\n    \"y2\": null,\n    \"y3\": null,\n    \"y4\": null,\n    \"y5\": null\n  },\n  {\n    \"disc\": \"\",\n    \"discName\": \"\",\n    \"subj\": \"\",\n    \"subjName\": \"\",\n    \"totalH\": null,\n    \"labH\": null,\n    \"y1\": null,\n    \"y2\": null,\n    \"y3\": null,\n    \"y4\": null,\n    \"y5\": null\n  },\n  {\n    \"disc\": \"\",\n    \"discName\": \"\",\n    \"subj\": \"TOTAL HORAS CURRICULO BASE\",\n    \"subjName\": \"\",\n    \"totalH\": 2876,\n    \"labH\": 540,\n    \"y1\": 728,\n    \"y2\": 828,\n    \"y3\": 856,\n    \"y4\": 464,\n    \"y5\": null\n  },\n  {\n    \"disc\": \"\",\n    \"discName\": \"\",\n    \"subj\": \"TOTAL DE EXAMENES FINALES\",\n    \"subjName\": \"\",\n    \"totalH\": null,\n    \"labH\": null,\n    \"y1\": 3,\n    \"y2\": 6,\n    \"y3\": 5,\n    \"y4\": 1,\n    \"y5\": null\n  },\n  {\n    \"disc\": \"\",\n    \"discName\": \"\",\n    \"subj\": \"TOTAL DE TRABAJOS DE CURSO\",\n    \"subjName\": \"\",\n    \"totalH\": null,\n    \"labH\": null,\n    \"y1\": 1,\n    \"y2\": 1,\n    \"y3\": 1,\n    \"y4\": null,\n    \"y5\": null\n  }\n]\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1775924387,
+  "id": "202604120019066c5b342fad4544cd",
+  "model": "glm-4.6v",
+  "object": "chat.completion",
+  "request_id": "202604120019066c5b342fad4544cd",
+  "usage": {
+    "completion_tokens": 992,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 2794,
+    "prompt_tokens_details": {
+      "cached_tokens": 4
+    },
+    "total_tokens": 3786
+  }
+}

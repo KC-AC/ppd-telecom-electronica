@@ -4,119 +4,184 @@ import React, { useMemo } from 'react';
 import { usePPD } from '@/context/PPDContext';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
+  Table, TableBody, TableCell, TableHead, TableHeader, TableRow,
 } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
-import { BarChart3, Activity } from 'lucide-react';
+import { BarChart3, Activity, TrendingUp, TrendingDown, Scale } from 'lucide-react';
 import ComparativeBarChart from '@/components/charts/ComparativeBarChart';
 import RadarProfileChart from '@/components/charts/RadarProfileChart';
 
 export default function AnalisisView() {
-  const { baseDisciplines, propioDisciplines } = usePPD();
+  const { cpeData, cdData } = usePPD();
 
-  const comparativeData = useMemo(() => {
-    const disciplineMap = new Map<string, { name: string; base: number; propio: number }>();
+  const cpeTotals = useMemo(() => ({
+    base: cpeData.baseDisciplines.reduce((s, d) => s + d.totalHours, 0),
+    propio: cpeData.propioDisciplines.reduce((s, d) => s + d.totalHours, 0),
+    lab: cpeData.baseDisciplines.reduce((s, d) => s + d.laboralHours, 0),
+    subjects: cpeData.baseDisciplines.reduce((s, d) => s + d.subjects.length, 0) + cpeData.propioDisciplines.reduce((s, d) => s + d.subjects.length, 0),
+  }), [cpeData]);
 
-    for (const d of baseDisciplines) {
-      disciplineMap.set(d.code, { name: d.name, base: d.totalHours, propio: 0 });
-    }
-    for (const d of propioDisciplines) {
-      const existing = disciplineMap.get(d.code);
-      if (existing) {
-        existing.propio += d.totalHours;
-      } else {
-        disciplineMap.set(d.code, { name: d.name, base: 0, propio: d.totalHours });
-      }
-    }
+  const cdTotals = useMemo(() => ({
+    base: cdData.baseDisciplines.reduce((s, d) => s + d.totalHours, 0),
+    propio: cdData.propioDisciplines.reduce((s, d) => s + d.totalHours, 0),
+    lab: cdData.baseDisciplines.reduce((s, d) => s + d.laboralHours, 0),
+    subjects: cdData.baseDisciplines.reduce((s, d) => s + d.subjects.length, 0) + cdData.propioDisciplines.reduce((s, d) => s + d.subjects.length, 0),
+    optativas: cdData.optativasElectivos.reduce((s, o) => s + o.totalHours, 0),
+  }), [cdData]);
 
-    return Array.from(disciplineMap.values()).sort((a, b) => (b.base + b.propio) - (a.base + a.propio));
-  }, [baseDisciplines, propioDisciplines]);
+  const cpeTotal = cpeTotals.base + cpeTotals.propio;
+  const cdTotal = cdTotals.base + cdTotals.propio + cdTotals.optativas;
 
-  const totals = useMemo(() => {
-    const totalBase = baseDisciplines.reduce((s, d) => s + d.totalHours, 0);
-    const totalPropio = propioDisciplines.reduce((s, d) => s + d.totalHours, 0);
-    const totalLabBase = baseDisciplines.reduce((s, d) => s + d.laboralHours, 0);
-    const totalLabPropio = propioDisciplines.reduce((s, d) => s + d.laboralHours, 0);
-    const totalSubjectsBase = baseDisciplines.reduce((s, d) => s + d.subjects.length, 0);
-    const totalSubjectsPropio = propioDisciplines.reduce((s, d) => s + d.subjects.length, 0);
-    return {
-      totalBase,
-      totalPropio,
-      totalLabBase,
-      totalLabPropio,
-      totalSubjectsBase,
-      totalSubjectsPropio,
-      totalGeneral: totalBase + totalPropio,
+  // Per-year comparison
+  const yearKeys = ['year1', 'year2', 'year3', 'year4', 'year5'] as const;
+  const yearLabels = ['1er Año', '2do Año', '3er Año', '4to Año', '5to Año'];
+
+  const yearComparison = yearLabels.map((label, i) => {
+    const key = yearKeys[i];
+    const cpeH = cpeData.baseDisciplines.reduce((s, d) => s + d.subjects.reduce((ss, sub) => ss + (sub[key] || 0), 0), 0)
+      + cpeData.propioDisciplines.reduce((s, d) => s + d.subjects.reduce((ss, sub) => ss + (sub[key] || 0), 0), 0);
+    const cdH = cdData.baseDisciplines.reduce((s, d) => s + d.subjects.reduce((ss, sub) => ss + (sub[key] || 0), 0), 0)
+      + cdData.propioDisciplines.reduce((s, d) => s + d.subjects.reduce((ss, sub) => ss + (sub[key] || 0), 0), 0);
+    const diff = cdH - cpeH;
+    const pct = cpeH > 0 ? ((diff / cpeH) * 100).toFixed(0) : '0';
+    return { name: label, cpe: cpeH, cd: cdH, diff, pct: Number(pct) };
+  });
+
+  // Radar data: hours by discipline area
+  const areaData = useMemo(() => {
+    const areas = [
+      { name: 'Ciencias Sociales', cpe: 0, cd: 0 },
+      { name: 'Matemática', cpe: 0, cd: 0 },
+      { name: 'Física', cpe: 0, cd: 0 },
+      { name: 'Programación', cpe: 0, cd: 0 },
+      { name: 'Electrónica', cpe: 0, cd: 0 },
+      { name: 'Telecomunicaciones', cpe: 0, cd: 0 },
+      { name: 'Proyectos', cpe: 0, cd: 0 },
+      { name: 'Otros', cpe: 0, cd: 0 },
+    ];
+    const cpeMap: Record<string, number> = {
+      'Marxismo Leninismo': 0, 'Historia de Cuba': 0, 'Preparación para la Defensa': 0, 'Educación Física': 0,
     };
-  }, [baseDisciplines, propioDisciplines]);
+    const cdMap: Record<string, number> = {
+      'Marxismo Leninismo': 0, 'Historia de Cuba': 0, 'Preparación para la Defensa': 0, 'Educación Física': 0,
+    };
+    for (const d of cpeData.baseDisciplines) {
+      if (d.name === 'Marxismo Leninismo' || d.name === 'Historia de Cuba' || d.name === 'Preparación para la Defensa') areas[0].cpe += d.totalHours;
+      else if (d.name === 'Matemática Superior') areas[1].cpe += d.totalHours;
+      else if (d.name === 'Física General') areas[2].cpe += d.totalHours;
+      else if (d.name === 'Programación') areas[3].cpe += d.totalHours;
+      else if (d.name === 'Electrónica' || d.name === 'Circuitos Eléctricos') areas[4].cpe += d.totalHours;
+      else if (d.name.includes('Comunicaciones') || d.name.includes('Redes') || d.name.includes('Radio')) areas[5].cpe += d.totalHours;
+      else areas[7].cpe += d.totalHours;
+    }
+    for (const d of cdData.baseDisciplines) {
+      if (d.name === 'Marxismo Leninismo' || d.name === 'Historia de Cuba' || d.name === 'Preparación para la Defensa') areas[0].cd += d.totalHours;
+      else if (d.name === 'Educación Física') areas[7].cd += d.totalHours;
+      else if (d.name === 'Matemática Superior') areas[1].cd += d.totalHours;
+      else if (d.name === 'Física General') areas[2].cd += d.totalHours;
+      else if (d.name === 'Programación') areas[3].cd += d.totalHours;
+      else if (d.name === 'Electrónica' || d.name === 'Circuitos Eléctricos') areas[4].cd += d.totalHours;
+      else if (d.name.includes('Comunicaciones') || d.name.includes('Redes') || d.name.includes('Radio')) areas[5].cd += d.totalHours;
+      else if (d.name === 'Telecomunicaciones y Electrónica') areas[6].cd += d.totalHours;
+      else areas[7].cd += d.totalHours;
+    }
+    // Add propio hours
+    for (const d of cpeData.propioDisciplines) {
+      if (d.name === 'Programación') areas[3].cpe += d.totalHours;
+      else if (d.name === 'Electrónica') areas[4].cpe += d.totalHours;
+      else if (d.name.includes('Comunicaciones') || d.name.includes('Radio')) areas[5].cpe += d.totalHours;
+      else areas[7].cpe += d.totalHours;
+    }
+    for (const d of cdData.propioDisciplines) {
+      if (d.name === 'Programación') areas[3].cd += d.totalHours;
+      else if (d.name === 'Electrónica') areas[4].cd += d.totalHours;
+      else if (d.name.includes('Radio')) areas[5].cd += d.totalHours;
+      else areas[7].cd += d.totalHours;
+    }
+    return areas;
+  }, [cpeData, cdData]);
+
+  const radarData = areaData.map(a => ({ name: a.name, cpe: a.cpe, cd: a.cd }));
 
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-2xl font-bold text-foreground">Análisis Comparativo</h2>
+        <h2 className="text-2xl font-bold text-foreground">Análisis Comparativo CPE vs CD</h2>
         <p className="mt-1 text-sm text-muted-foreground">
-          Comparación detallada entre el Currículo Base y el Currículo Propio
+          Comparación entre Curso para Trabajadores (CPE) y Curso Diurno (CD) — Plan &quot;E&quot;
         </p>
       </div>
 
       {/* Summary comparison cards */}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <Card className="border shadow-sm">
           <CardContent className="p-5">
             <p className="text-sm font-medium text-muted-foreground">Total Horas</p>
-            <div className="mt-2 flex items-baseline gap-3">
-              <span className="text-2xl font-bold text-[#1e3a5f]">{totals.totalBase}h</span>
-              <span className="text-lg text-muted-foreground">vs</span>
-              <span className="text-2xl font-bold text-sky-500">{totals.totalPropio}h</span>
+            <div className="mt-2 flex items-baseline gap-2">
+              <Badge variant="secondary" className="bg-amber-50 text-amber-700">CPE</Badge>
+              <span className="text-xl font-bold text-[#1e3a5f]">{cpeTotal.toLocaleString()}h</span>
             </div>
-            <p className="mt-1 text-xs text-muted-foreground">
-              {((totals.totalPropio / totals.totalBase) * 100).toFixed(1)}% del currículo base
+            <div className="mt-1 flex items-baseline gap-2">
+              <Badge variant="secondary" className="bg-sky-50 text-sky-700">CD</Badge>
+              <span className="text-xl font-bold text-sky-600">{cdTotal.toLocaleString()}h</span>
+            </div>
+            <p className="mt-2 text-xs text-muted-foreground">
+              {cdTotal > cpeTotal ? '+' : ''}{((cdTotal - cpeTotal) / cpeTotal * 100).toFixed(1)}% diferencia
             </p>
           </CardContent>
         </Card>
         <Card className="border shadow-sm">
           <CardContent className="p-5">
             <p className="text-sm font-medium text-muted-foreground">Horas Laborales</p>
-            <div className="mt-2 flex items-baseline gap-3">
-              <span className="text-2xl font-bold text-[#1e3a5f]">{totals.totalLabBase}h</span>
-              <span className="text-lg text-muted-foreground">vs</span>
-              <span className="text-2xl font-bold text-sky-500">{totals.totalLabPropio}h</span>
+            <div className="mt-2 flex items-baseline gap-2">
+              <Badge variant="secondary" className="bg-amber-50 text-amber-700">CPE</Badge>
+              <span className="text-xl font-bold text-[#1e3a5f]">{cpeTotals.lab.toLocaleString()}h</span>
             </div>
-            <p className="mt-1 text-xs text-muted-foreground">
-              {((totals.totalLabPropio / totals.totalLabBase) * 100).toFixed(1)}% del currículo base
-            </p>
+            <div className="mt-1 flex items-baseline gap-2">
+              <Badge variant="secondary" className="bg-sky-50 text-sky-700">CD</Badge>
+              <span className="text-xl font-bold text-sky-600">{cdTotals.lab.toLocaleString()}h</span>
+            </div>
           </CardContent>
         </Card>
         <Card className="border shadow-sm">
           <CardContent className="p-5">
-            <p className="text-sm font-medium text-muted-foreground">Cantidad de Asignaturas</p>
-            <div className="mt-2 flex items-baseline gap-3">
-              <span className="text-2xl font-bold text-[#1e3a5f]">{totals.totalSubjectsBase}</span>
-              <span className="text-lg text-muted-foreground">vs</span>
-              <span className="text-2xl font-bold text-sky-500">{totals.totalSubjectsPropio}</span>
+            <p className="text-sm font-medium text-muted-foreground">Asignaturas</p>
+            <div className="mt-2 flex items-baseline gap-2">
+              <Badge variant="secondary" className="bg-amber-50 text-amber-700">CPE</Badge>
+              <span className="text-xl font-bold text-[#1e3a5f]">{cpeTotals.subjects}</span>
             </div>
-            <p className="mt-1 text-xs text-muted-foreground">
-              {totals.totalSubjectsBase + totals.totalSubjectsPropio} asignaturas en total
-            </p>
+            <div className="mt-1 flex items-baseline gap-2">
+              <Badge variant="secondary" className="bg-sky-50 text-sky-700">CD</Badge>
+              <span className="text-xl font-bold text-sky-600">{cdTotals.subjects}</span>
+            </div>
+          </CardContent>
+        </Card>
+        <Card className="border shadow-sm">
+          <CardContent className="p-5">
+            <p className="text-sm font-medium text-muted-foreground">Duración</p>
+            <div className="mt-2 flex items-baseline gap-2">
+              <Badge variant="secondary" className="bg-amber-50 text-amber-700">CPE</Badge>
+              <span className="text-xl font-bold text-[#1e3a5f]">5.5</span>
+            </div>
+            <div className="mt-1 flex items-baseline gap-2">
+              <Badge variant="secondary" className="bg-sky-50 text-sky-700">CD</Badge>
+              <span className="text-xl font-bold text-sky-600">5</span>
+            </div>
+            <p className="mt-2 text-xs text-muted-foreground">CD incluye optativas (240h)</p>
           </CardContent>
         </Card>
       </div>
 
-      {/* Comparative Bar Chart */}
+      {/* Per-Year Comparison */}
       <Card className="border shadow-sm">
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-lg">
-            <BarChart3 className="h-5 w-5 text-[#1e3a5f]" />
-            Horas por Disciplina: Base vs Propio
+            <Scale className="h-5 w-5 text-[#1e3a5f]" />
+            Distribución de Horas por Año: CPE vs CD
           </CardTitle>
         </CardHeader>
         <CardContent>
-          <ComparativeBarChart data={comparativeData} />
+          <ComparativeBarChart data={yearComparison.map(y => ({ name: y.name, cpe: y.cpe, cd: y.cd }))} cpeLabel="CPE" cdLabel="CD" />
         </CardContent>
       </Card>
 
@@ -125,81 +190,56 @@ export default function AnalisisView() {
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-lg">
             <Activity className="h-5 w-5 text-[#1e3a5f]" />
-            Perfil de Distribución de Horas
+            Perfil por Área de Conocimiento
           </CardTitle>
         </CardHeader>
         <CardContent>
-          <RadarProfileChart data={comparativeData} />
+          <RadarProfileChart data={radarData} cpeLabel="CPE" cdLabel="CD" />
         </CardContent>
       </Card>
 
-      {/* Detailed Table */}
+      {/* Detailed Year Table */}
       <Card className="border shadow-sm">
         <CardHeader>
-          <CardTitle className="text-lg">Tabla Comparativa Detallada</CardTitle>
+          <CardTitle className="text-lg">Tabla Comparativa por Año Académico</CardTitle>
         </CardHeader>
         <CardContent>
           <div className="overflow-x-auto rounded-lg border">
             <Table>
               <TableHeader>
                 <TableRow className="bg-muted/50">
-                  <TableHead>Disciplina</TableHead>
-                  <TableHead className="text-center">C. Base</TableHead>
-                  <TableHead className="text-center">C. Propio</TableHead>
-                  <TableHead className="text-center">Total</TableHead>
-                  <TableHead className="text-center">%</TableHead>
+                  <TableHead>Período</TableHead>
+                  <TableHead className="text-center">CPE</TableHead>
+                  <TableHead className="text-center">CD</TableHead>
                   <TableHead className="text-center">Diferencia</TableHead>
+                  <TableHead className="text-center">%</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {comparativeData.map((row, i) => {
-                  const total = row.base + row.propio;
-                  const diff = row.propio - row.base;
-                  const pct = totals.totalGeneral > 0 ? ((total / totals.totalGeneral) * 100).toFixed(1) : '0';
-                  return (
-                    <TableRow key={i} className="hover:bg-muted/30 transition-colors">
-                      <TableCell className="font-medium">{row.name}</TableCell>
-                      <TableCell className="text-center">
-                        {row.base > 0 ? (
-                          <Badge variant="secondary" className="bg-[#1e3a5f]/10 text-[#1e3a5f]">
-                            {row.base}h
-                          </Badge>
-                        ) : (
-                          <span className="text-muted-foreground">—</span>
-                        )}
-                      </TableCell>
-                      <TableCell className="text-center">
-                        {row.propio > 0 ? (
-                          <Badge variant="secondary" className="bg-sky-50 text-sky-600">
-                            {row.propio}h
-                          </Badge>
-                        ) : (
-                          <span className="text-muted-foreground">—</span>
-                        )}
-                      </TableCell>
-                      <TableCell className="text-center font-bold">{total}h</TableCell>
-                      <TableCell className="text-center">{pct}%</TableCell>
-                      <TableCell className="text-center">
-                        {diff !== 0 ? (
-                          <span className={diff > 0 ? 'text-emerald-600' : 'text-rose-600'}>
-                            {diff > 0 ? '+' : ''}{diff}h
-                          </span>
-                        ) : (
-                          <span className="text-muted-foreground">0h</span>
-                        )}
-                      </TableCell>
-                    </TableRow>
-                  );
-                })}
+                {yearComparison.map((row, i) => (
+                  <TableRow key={i} className="hover:bg-muted/30 transition-colors">
+                    <TableCell className="font-medium">{row.name}</TableCell>
+                    <TableCell className="text-center">
+                      <Badge variant="secondary" className="bg-amber-50 text-amber-700">{row.cpe}h</Badge>
+                    </TableCell>
+                    <TableCell className="text-center">
+                      <Badge variant="secondary" className="bg-sky-50 text-sky-700">{row.cd}h</Badge>
+                    </TableCell>
+                    <TableCell className="text-center">
+                      <span className={`inline-flex items-center gap-1 text-sm font-medium ${row.diff > 0 ? 'text-emerald-600' : row.diff < 0 ? 'text-rose-600' : 'text-muted-foreground'}`}>
+                        {row.diff > 0 ? <TrendingUp className="h-3.5 w-3.5" /> : row.diff < 0 ? <TrendingDown className="h-3.5 w-3.5" /> : null}
+                        {row.diff > 0 ? '+' : ''}{row.diff}h
+                      </span>
+                    </TableCell>
+                    <TableCell className="text-center text-sm">{row.pct}%</TableCell>
+                  </TableRow>
+                ))}
                 <TableRow className="bg-muted/30 font-bold">
-                  <TableCell>TOTAL</TableCell>
-                  <TableCell className="text-center">{totals.totalBase}h</TableCell>
-                  <TableCell className="text-center">{totals.totalPropio}h</TableCell>
-                  <TableCell className="text-center text-[#0ea5e9]">{totals.totalGeneral}h</TableCell>
-                  <TableCell className="text-center">100%</TableCell>
-                  <TableCell className="text-center text-emerald-600">
-                    +{totals.totalPropio}h
-                  </TableCell>
+                  <TableCell>Total (sin transición CPE)</TableCell>
+                  <TableCell className="text-center text-amber-600">{cpeTotal}h</TableCell>
+                  <TableCell className="text-center text-sky-600">{cdTotal}h</TableCell>
+                  <TableCell className="text-center text-emerald-600">+{cdTotal - cpeTotal}h</TableCell>
+                  <TableCell className="text-center">—</TableCell>
                 </TableRow>
               </TableBody>
             </Table>

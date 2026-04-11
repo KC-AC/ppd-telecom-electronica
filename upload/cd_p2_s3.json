@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "[]",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1775924342,
+  "id": "202604120019014697f79a0cc54277",
+  "model": "glm-4.6v",
+  "object": "chat.completion",
+  "request_id": "202604120019014697f79a0cc54277",
+  "usage": {
+    "completion_tokens": 4,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 2641,
+    "prompt_tokens_details": {
+      "cached_tokens": 4
+    },
+    "total_tokens": 2645
+  }
+}

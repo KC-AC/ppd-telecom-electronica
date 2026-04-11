@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "```json\n[\n  {\n    \"disc\": \"4.3\",\n    \"discName\": \"Educación Física III\",\n    \"subj\": \"\",\n    \"subjName\": \"\",\n    \"totalH\": \"28\",\n    \"labH\": \"28\",\n    \"y1\": \"\",\n    \"y2\": \"\",\n    \"y3\": \"28\",\n    \"y4\": \"\",\n    \"y5\": \"\"\n  },\n  {\n    \"disc\": \"4.4\",\n    \"discName\": \"Educación Física IV\",\n    \"subj\": \"\",\n    \"subjName\": \"\",\n    \"totalH\": \"28\",\n    \"labH\": \"28\",\n    \"y1\": \"\",\n    \"y2\": \"\",\n    \"y3\": \"28\",\n    \"y4\": \"\",\n    \"y5\": \"\"\n  },\n  {\n    \"disc\": \"5\",\n    \"discName\": \"Matemática Superior\",\n    \"subj\": \"\",\n    \"subjName\": \"\",\n    \"totalH\": \"440\",\n    \"labH\": \"440\",\n    \"y1\": \"3\",\n    \"y2\": \"192\",\n    \"y3\": \"248\",\n    \"y4\": \"\",\n    \"y5\": \"\"\n  },\n  {\n    \"disc\": \"5.1\",\n    \"discName\": \"Matemática I\",\n    \"subj\": \"\",\n    \"subjName\": \"\",\n    \"totalH\": \"96\",\n    \"labH\": \"96\",\n    \"y1\": \"1\",\n    \"y2\": \"96\",\n    \"y3\": \"\",\n    \"y4\": \"\",\n    \"y5\": \"\"\n  },\n  {\n    \"disc\": \"5.2\",\n    \"discName\": \"Matemática II\",\n    \"subj\": \"\",\n    \"subjName\": \"\",\n    \"totalH\": \"96\",\n    \"labH\": \"96\",\n    \"y1\": \"1\",\n    \"y2\": \"96\",\n    \"y3\": \"\",\n    \"y4\": \"\",\n    \"y5\": \"\"\n  },\n  {\n    \"disc\": \"5.3\",\n    \"discName\": \"Matemática III\",\n    \"subj\": \"\",\n    \"subjName\": \"\",\n    \"totalH\": \"80\",\n    \"labH\": \"80\",\n    \"y1\": \"1\",\n    \"y2\": \"\",\n    \"y3\": \"80\",\n    \"y4\": \"\",\n    \"y5\": \"\"\n  },\n  {\n    \"disc\": \"5.4\",\n    \"discName\": \"Matemática Numérica\",\n    \"subj\": \"\",\n    \"subjName\": \"\",\n    \"totalH\": \"48\",\n    \"labH\": \"48\",\n    \"y1\": \"\",\n    \"y2\": \"\",\n    \"y3\": \"48\",\n    \"y4\": \"\",\n    \"y5\": \"\"\n  },\n  {\n    \"disc\": \"5.5\",\n    \"discName\": \"Probabilidades y Estadística\",\n    \"subj\": \"\",\n    \"subjName\": \"\",\n    \"totalH\": \"56\",\n    \"labH\": \"56\",\n    \"y1\": \"\",\n    \"y2\": \"\",\n    \"y3\": \"56\",\n    \"y4\": \"\",\n    \"y5\": \"\"\n  },\n  {\n    \"disc\": \"5.6\",\n    \"discName\": \"Variable Compleja y Cálculo Operacional\",\n    \"subj\": \"\",\n    \"subjName\": \"\",\n    \"totalH\": \"64\",\n    \"labH\": \"64\",\n    \"y1\": \"\",\n    \"y2\": \"\",\n    \"y3\": \"64\",\n    \"y4\": \"\",\n    \"y5\": \"\"\n  },\n  {\n    \"disc\": \"6\",\n    \"discName\": \"Física General\",\n    \"subj\": \"\",\n    \"subjName\": \"\",\n    \"totalH\": \"208\",\n    \"labH\": \"208\",\n    \"y1\": \"2\",\n    \"y2\": \"80\",\n    \"y3\": \"128\",\n    \"y4\": \"\",\n    \"y5\": \"\"\n  },\n  {\n    \"disc\": \"6.1\",\n    \"discName\": \"Física I\",\n    \"subj\": \"\",\n    \"subjName\": \"\",\n    \"totalH\": \"80\",\n    \"labH\": \"80\",\n    \"y1\": \"1\",\n    \"y2\": \"80\",\n    \"y3\": \"\",\n    \"y4\": \"\",\n    \"y5\": \"\"\n  },\n  {\n    \"disc\": \"6.2\",\n    \"discName\": \"Física II\",\n    \"subj\": \"\",\n    \"subjName\": \"\",\n    \"totalH\": \"80\",\n    \"labH\": \"80\",\n    \"y1\": \"1\",\n    \"y2\": \"\",\n    \"y3\": \"80\",\n    \"y4\": \"\",\n    \"y5\": \"\"\n  },\n  {\n    \"disc\": \"6.3\",\n    \"discName\": \"Física III\",\n    \"subj\": \"\",\n    \"subjName\": \"\",\n    \"totalH\": \"48\",\n    \"labH\": \"48\",\n    \"y1\": \"\",\n    \"y2\": \"\",\n    \"y3\": \"48\",\n    \"y4\": \"\",\n    \"y5\": \"\"\n  }\n]\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1775924226,
+  "id": "20260412001622974deaebca444080",
+  "model": "glm-4.6v",
+  "object": "chat.completion",
+  "request_id": "20260412001622974deaebca444080",
+  "usage": {
+    "completion_tokens": 1116,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 2641,
+    "prompt_tokens_details": {
+      "cached_tokens": 43
+    },
+    "total_tokens": 3757
+  }
+}

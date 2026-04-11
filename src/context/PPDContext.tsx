@@ -1,43 +1,88 @@
 'use client';
 
 import React, { createContext, useContext, useState, useCallback, ReactNode } from 'react';
-import { Discipline, Subject, CurriculumType } from '@/types';
-import { curriculumBase, curriculumPropio } from '@/data/ppd-data';
+import { Discipline, Subject, CurriculumType, CursoTipo, OptativaElectivo } from '@/types';
+import { curriculumBase as cpeBase, curriculumPropio as cpePropio, headerInfo as cpeHeader } from '@/data/ppd-data';
+import { cdCurriculumBase, cdCurriculumPropio, cdOptativasElectivos, cdHeaderInfo } from '@/data/cd-data';
 import { v4 as uuidv4 } from 'uuid';
 
-interface PPDContextType {
+interface CursoData {
+  headerInfo: typeof cpeHeader;
   baseDisciplines: Discipline[];
   propioDisciplines: Discipline[];
-  addDiscipline: (type: CurriculumType, discipline: Omit<Discipline, 'id' | 'subjects'>) => void;
-  addSubject: (type: CurriculumType, disciplineId: string, subject: Omit<Subject, 'id'>) => void;
-  updateSubject: (type: CurriculumType, disciplineId: string, subjectId: string, updates: Partial<Subject>) => void;
-  deleteSubject: (type: CurriculumType, disciplineId: string, subjectId: string) => void;
-  deleteDiscipline: (type: CurriculumType, disciplineId: string) => void;
-  updateDiscipline: (type: CurriculumType, disciplineId: string, updates: Partial<Discipline>) => void;
-  exportData: () => string;
-  importData: (json: string) => boolean;
-  resetData: () => void;
+  optativasElectivos: OptativaElectivo[];
+}
+
+interface PPDContextType {
+  cursoTipo: CursoTipo;
+  setCursoTipo: (tipo: CursoTipo) => void;
+  cpeData: CursoData;
+  cdData: CursoData;
+  activeData: CursoData;
+  addDiscipline: (tipo: CursoTipo, type: CurriculumType, discipline: Omit<Discipline, 'id' | 'subjects'>) => void;
+  addSubject: (tipo: CursoTipo, type: CurriculumType, disciplineId: string, subject: Omit<Subject, 'id'>) => void;
+  updateSubject: (tipo: CursoTipo, type: CurriculumType, disciplineId: string, subjectId: string, updates: Partial<Subject>) => void;
+  deleteSubject: (tipo: CursoTipo, type: CurriculumType, disciplineId: string, subjectId: string) => void;
+  deleteDiscipline: (tipo: CursoTipo, type: CurriculumType, disciplineId: string) => void;
+  updateDiscipline: (tipo: CursoTipo, type: CurriculumType, disciplineId: string, updates: Partial<Discipline>) => void;
+  exportData: (tipo: CursoTipo) => string;
+  importData: (tipo: CursoTipo, json: string) => boolean;
+  resetData: (tipo: CursoTipo) => void;
+  resetAllData: () => void;
 }
 
 const PPDContext = createContext<PPDContextType | undefined>(undefined);
 
-export function PPDProvider({ children }: { children: ReactNode }) {
-  const [baseDisciplines, setBaseDisciplines] = useState<Discipline[]>(curriculumBase);
-  const [propioDisciplines, setPropioDisciplines] = useState<Discipline[]>(curriculumPropio);
+function createInitialCursoData(tipo: CursoTipo): CursoData {
+  if (tipo === 'CPE') {
+    return {
+      headerInfo: cpeHeader,
+      baseDisciplines: JSON.parse(JSON.stringify(cpeBase)),
+      propioDisciplines: JSON.parse(JSON.stringify(cpePropio)),
+      optativasElectivos: [],
+    };
+  }
+  return {
+    headerInfo: cdHeaderInfo,
+    baseDisciplines: JSON.parse(JSON.stringify(cdCurriculumBase)),
+    propioDisciplines: JSON.parse(JSON.stringify(cdCurriculumPropio)),
+    optativasElectivos: JSON.parse(JSON.stringify(cdOptativasElectivos)),
+  };
+}
 
-  const addDiscipline = useCallback((type: CurriculumType, discipline: Omit<Discipline, 'id' | 'subjects'>) => {
-    const newDiscipline: Discipline = { ...discipline, id: uuidv4(), subjects: [] };
-    if (type === 'base') {
-      setBaseDisciplines(prev => [...prev, newDiscipline]);
-    } else {
-      setPropioDisciplines(prev => [...prev, newDiscipline]);
-    }
+export function PPDProvider({ children }: { children: ReactNode }) {
+  const [cursoTipo, setCursoTipo] = useState<CursoTipo>('CPE');
+  const [cpeData, setCPEData] = useState<CursoData>(createInitialCursoData('CPE'));
+  const [cdDataState, setCDData] = useState<CursoData>(createInitialCursoData('CD'));
+
+  const activeData = cursoTipo === 'CPE' ? cpeData : cdDataState;
+
+  const getUpdater = useCallback((tipo: CursoTipo) => {
+    if (tipo === 'CPE') return setCPEData;
+    return setCDData;
   }, []);
 
-  const addSubject = useCallback((type: CurriculumType, disciplineId: string, subject: Omit<Subject, 'id'>) => {
+  const getCursoData = useCallback((tipo: CursoTipo) => {
+    if (tipo === 'CPE') return cpeData;
+    return cdDataState;
+  }, [cpeData, cdDataState]);
+
+  const addDiscipline = useCallback((tipo: CursoTipo, type: CurriculumType, discipline: Omit<Discipline, 'id' | 'subjects'>) => {
+    const newDiscipline: Discipline = { ...discipline, id: uuidv4(), subjects: [] };
+    const setter = getUpdater(tipo);
+    setter(prev => ({
+      ...prev,
+      [type === 'base' ? 'baseDisciplines' : 'propioDisciplines']: [...prev[type === 'base' ? 'baseDisciplines' : 'propioDisciplines'], newDiscipline],
+    }));
+  }, [getUpdater]);
+
+  const addSubject = useCallback((tipo: CursoTipo, type: CurriculumType, disciplineId: string, subject: Omit<Subject, 'id'>) => {
     const newSubject: Subject = { ...subject, id: uuidv4() };
-    const updater = (prev: Discipline[]) =>
-      prev.map(d => {
+    const key = type === 'base' ? 'baseDisciplines' : 'propioDisciplines' as const;
+    const setter = getUpdater(tipo);
+    setter(prev => ({
+      ...prev,
+      [key]: prev[key].map(d => {
         if (d.id === disciplineId) {
           return {
             ...d,
@@ -47,17 +92,16 @@ export function PPDProvider({ children }: { children: ReactNode }) {
           };
         }
         return d;
-      });
-    if (type === 'base') {
-      setBaseDisciplines(updater);
-    } else {
-      setPropioDisciplines(updater);
-    }
-  }, []);
+      }),
+    }));
+  }, [getUpdater]);
 
-  const updateSubject = useCallback((type: CurriculumType, disciplineId: string, subjectId: string, updates: Partial<Subject>) => {
-    const updater = (prev: Discipline[]) =>
-      prev.map(d => {
+  const updateSubject = useCallback((tipo: CursoTipo, type: CurriculumType, disciplineId: string, subjectId: string, updates: Partial<Subject>) => {
+    const key = type === 'base' ? 'baseDisciplines' : 'propioDisciplines' as const;
+    const setter = getUpdater(tipo);
+    setter(prev => ({
+      ...prev,
+      [key]: prev[key].map(d => {
         if (d.id === disciplineId) {
           const oldSubject = d.subjects.find(s => s.id === subjectId);
           const newSubjects = d.subjects.map(s => (s.id === subjectId ? { ...s, ...updates } : s));
@@ -72,17 +116,16 @@ export function PPDProvider({ children }: { children: ReactNode }) {
           return { ...d, subjects: newSubjects, totalHours, laboralHours };
         }
         return d;
-      });
-    if (type === 'base') {
-      setBaseDisciplines(updater);
-    } else {
-      setPropioDisciplines(updater);
-    }
-  }, []);
+      }),
+    }));
+  }, [getUpdater]);
 
-  const deleteSubject = useCallback((type: CurriculumType, disciplineId: string, subjectId: string) => {
-    const updater = (prev: Discipline[]) =>
-      prev.map(d => {
+  const deleteSubject = useCallback((tipo: CursoTipo, type: CurriculumType, disciplineId: string, subjectId: string) => {
+    const key = type === 'base' ? 'baseDisciplines' : 'propioDisciplines' as const;
+    const setter = getUpdater(tipo);
+    setter(prev => ({
+      ...prev,
+      [key]: prev[key].map(d => {
         if (d.id === disciplineId) {
           const subject = d.subjects.find(s => s.id === subjectId);
           return {
@@ -93,60 +136,71 @@ export function PPDProvider({ children }: { children: ReactNode }) {
           };
         }
         return d;
-      });
-    if (type === 'base') {
-      setBaseDisciplines(updater);
-    } else {
-      setPropioDisciplines(updater);
-    }
-  }, []);
+      }),
+    }));
+  }, [getUpdater]);
 
-  const deleteDiscipline = useCallback((type: CurriculumType, disciplineId: string) => {
-    if (type === 'base') {
-      setBaseDisciplines(prev => prev.filter(d => d.id !== disciplineId));
-    } else {
-      setPropioDisciplines(prev => prev.filter(d => d.id !== disciplineId));
-    }
-  }, []);
+  const deleteDiscipline = useCallback((tipo: CursoTipo, type: CurriculumType, disciplineId: string) => {
+    const key = type === 'base' ? 'baseDisciplines' : 'propioDisciplines' as const;
+    const setter = getUpdater(tipo);
+    setter(prev => ({
+      ...prev,
+      [key]: prev[key].filter(d => d.id !== disciplineId),
+    }));
+  }, [getUpdater]);
 
-  const updateDiscipline = useCallback((type: CurriculumType, disciplineId: string, updates: Partial<Discipline>) => {
-    const updater = (prev: Discipline[]) =>
-      prev.map(d => (d.id === disciplineId ? { ...d, ...updates } : d));
-    if (type === 'base') {
-      setBaseDisciplines(updater);
-    } else {
-      setPropioDisciplines(updater);
-    }
-  }, []);
+  const updateDiscipline = useCallback((tipo: CursoTipo, type: CurriculumType, disciplineId: string, updates: Partial<Discipline>) => {
+    const key = type === 'base' ? 'baseDisciplines' : 'propioDisciplines' as const;
+    const setter = getUpdater(tipo);
+    setter(prev => ({
+      ...prev,
+      [key]: prev[key].map(d => (d.id === disciplineId ? { ...d, ...updates } : d)),
+    }));
+  }, [getUpdater]);
 
-  const exportData = useCallback(() => {
-    return JSON.stringify({ base: baseDisciplines, propio: propioDisciplines }, null, 2);
-  }, [baseDisciplines, propioDisciplines]);
+  const exportData = useCallback((tipo: CursoTipo) => {
+    const data = getCursoData(tipo);
+    return JSON.stringify({ tipo, base: data.baseDisciplines, propio: data.propioDisciplines, optativas: data.optativasElectivos }, null, 2);
+  }, [getCursoData]);
 
-  const importData = useCallback((json: string): boolean => {
+  const importData = useCallback((tipo: CursoTipo, json: string): boolean => {
     try {
       const data = JSON.parse(json);
       if (data.base && Array.isArray(data.base) && data.propio && Array.isArray(data.propio)) {
-        setBaseDisciplines(data.base);
-        setPropioDisciplines(data.propio);
+        const setter = getUpdater(tipo);
+        setter(prev => ({
+          ...prev,
+          baseDisciplines: data.base,
+          propioDisciplines: data.propio,
+          optativasElectivos: data.optativas || prev.optativasElectivos,
+        }));
         return true;
       }
       return false;
     } catch {
       return false;
     }
-  }, []);
+  }, [getUpdater]);
 
-  const resetData = useCallback(() => {
-    setBaseDisciplines(curriculumBase);
-    setPropioDisciplines(curriculumPropio);
+  const resetData = useCallback((tipo: CursoTipo) => {
+    const initial = createInitialCursoData(tipo);
+    const setter = getUpdater(tipo);
+    setter(initial);
+  }, [getUpdater]);
+
+  const resetAllData = useCallback(() => {
+    setCPEData(createInitialCursoData('CPE'));
+    setCDData(createInitialCursoData('CD'));
   }, []);
 
   return (
     <PPDContext.Provider
       value={{
-        baseDisciplines,
-        propioDisciplines,
+        cursoTipo,
+        setCursoTipo,
+        cpeData,
+        cdData: cdDataState,
+        activeData,
         addDiscipline,
         addSubject,
         updateSubject,
@@ -156,6 +210,7 @@ export function PPDProvider({ children }: { children: ReactNode }) {
         exportData,
         importData,
         resetData,
+        resetAllData,
       }}
     >
       {children}

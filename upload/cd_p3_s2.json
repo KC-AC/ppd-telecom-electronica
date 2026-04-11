@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "[\n  {\n    \"disc\": \"7\",\n    \"discName\": \"Programación\",\n    \"subj\": \"7\",\n    \"subjName\": \"Programación\",\n    \"totalH\": \"48\",\n    \"labH\": \"48\",\n    \"y1\": \"\",\n    \"y2\": \"\",\n    \"y3\": \"\",\n    \"y4\": \"48\",\n    \"y5\": \"\"\n  },\n  {\n    \"disc\": \"7.3\",\n    \"discName\": \"Bases de Datos\",\n    \"subj\": \"7.3\",\n    \"subjName\": \"Bases de Datos\",\n    \"totalH\": \"48\",\n    \"labH\": \"48\",\n    \"y1\": \"\",\n    \"y2\": \"\",\n    \"y3\": \"\",\n    \"y4\": \"48\",\n    \"y5\": \"\"\n  },\n  {\n    \"disc\": \"9\",\n    \"discName\": \"Electrónica\",\n    \"subj\": \"9\",\n    \"subjName\": \"Electrónica\",\n    \"totalH\": \"48\",\n    \"labH\": \"48\",\n    \"y1\": \"\",\n    \"y2\": \"\",\n    \"y3\": \"\",\n    \"y4\": \"\",\n    \"y5\": \"48\"\n  },\n  {\n    \"disc\": \"9.7\",\n    \"discName\": \"Dispositivos Integrados Programables\",\n    \"subj\": \"9.7\",\n    \"subjName\": \"Dispositivos Integrados Programables\",\n    \"totalH\": \"48\",\n    \"labH\": \"48\",\n    \"y1\": \"\",\n    \"y2\": \"\",\n    \"y3\": \"\",\n    \"y4\": \"\",\n    \"y5\": \"48\"\n  },\n  {\n    \"disc\": \"10\",\n    \"discName\": \"Fundamentos de las Comunicaciones\",\n    \"subj\": \"10\",\n    \"subjName\": \"Fundamentos de las Comunicaciones\",\n    \"totalH\": \"48\",\n    \"labH\": \"48\",\n    \"y1\": \"\",\n    \"y2\": \"\",\n    \"y3\": \"\",\n    \"y4\": \"48\",\n    \"y5\": \"\"\n  },\n  {\n    \"disc\": \"10.3\",\n    \"discName\": \"Procesamiento Digital de señales\",\n    \"subj\": \"10.3\",\n    \"subjName\": \"Procesamiento Digital de señales\",\n    \"totalH\": \"48\",\n    \"labH\": \"48\",\n    \"y1\": \"\",\n    \"y2\": \"\",\n    \"y3\": \"\",\n    \"y4\": \"48\",\n    \"y5\": \"\"\n  },\n  {\n    \"disc\": \"12\",\n    \"discName\": \"Sistemas de Radiocomunicaciones\",\n    \"subj\": \"12\",\n    \"subjName\": \"Sistemas de Radiocomunicaciones\",\n    \"totalH\": \"48\",\n    \"labH\": \"48\",\n    \"y1\": \"\",\n    \"y2\": \"\",\n    \"y3\": \"\",\n    \"y4\": \"\",\n    \"y5\": \"48\"\n  },\n  {\n    \"disc\": \"12.5\",\n    \"discName\": \"Sistemas de Comunicaciones Móviles\",\n    \"subj\": \"12.5\",\n    \"subjName\": \"Sistemas de Comunicaciones Móviles\",\n    \"totalH\": \"48\",\n    \"labH\": \"48\",\n    \"y1\": \"\",\n    \"y2\": \"\",\n    \"y3\": \"\",\n    \"y4\": \"\",\n    \"y5\": \"48\"\n  },\n  {\n    \"disc\": \"13\",\n    \"discName\": \"Telecomunicaciones y Electrónica\",\n    \"subj\": \"13\",\n    \"subjName\": \"Telecomunicaciones y Electrónica\",\n    \"totalH\": \"280\",\n    \"labH\": \"96\",\n    \"y1\": \"184\",\n    \"y2\": \"72\",\n    \"y3\": \"40\",\n    \"y4\": \"40\",\n    \"y5\": \"128\"\n  },\n  {\n    \"disc\": \"13.2\",\n    \"discName\": \"Proyecto de Ingeniería en Telecomunicaciones y Electrónica I\",\n    \"subj\": \"13.2\",\n    \"subjName\": \"Proyecto de Ingeniería en Telecomunicaciones y Electrónica I\",\n    \"totalH\": \"40\",\n    \"labH\": \"16\",\n    \"y1\": \"24\",\n    \"y2\": \"40\",\n    \"y3\": \"\",\n    \"y4\": \"\",\n    \"y5\": \"\"\n  }\n]",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1775924436,
+  "id": "20260412001952fbcc2cf9bf144f0e",
+  "model": "glm-4.6v",
+  "object": "chat.completion",
+  "request_id": "20260412001952fbcc2cf9bf144f0e",
+  "usage": {
+    "completion_tokens": 977,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 2789,
+    "prompt_tokens_details": {
+      "cached_tokens": 4
+    },
+    "total_tokens": 3766
+  }
+}
