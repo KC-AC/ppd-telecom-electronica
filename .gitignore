@@ -52,3 +52,29 @@ prompt
 server.log
 # Skills directory
 /skills/
+
+# Database
+/db/*.db
+/db/*.db-journal
+prisma/migrations/
+
+# Upload files (PDFs, extracted images)
+/upload/
+
+# Download temp files
+/download/README.md
+
+# Lock files (use bun.lock)
+bun.lock
+
+# Examples
+/examples/
+
+# Worklog
+/worklog.md
+
+# Caddy
+Caddyfile
+
+# AI config
+.z-ai-config
