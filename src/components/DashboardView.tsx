@@ -7,8 +7,14 @@ import { Badge } from '@/components/ui/badge';
 import { GraduationCap, BookOpen, BookMarked, Clock, BarChart3, Sun, MoonStar, Sparkles } from 'lucide-react';
 import HoursByYearChart from '@/components/charts/HoursByYearChart';
 import DisciplineDonutChart from '@/components/charts/DisciplineDonutChart';
+import { usePrint } from '@/hooks/usePrint';
+import PrintActions from '@/components/PrintActions';
 
 export default function DashboardView() {
+  const { contentRef, isGenerating, handlePrint, handleDownloadPDF } = usePrint({
+    title: 'Panel Principal — Plan del Proceso Docente',
+    filename: 'ppd-dashboard',
+  });
   const { activeData, cursoTipo } = usePPD();
 
   const { baseDisciplines, propioDisciplines, optativasElectivos, headerInfo } = activeData;
@@ -93,7 +99,19 @@ export default function DashboardView() {
     .sort((a, b) => b.hours - a.hours);
 
   return (
-    <div className="space-y-6">
+    <div ref={contentRef} className="space-y-6">
+      {/* Print Header - hidden on screen */}
+      <div className="hidden" data-print-header>
+        <h1 className="text-lg font-bold text-[#1e3a5f]">Panel Principal — Plan del Proceso Docente</h1>
+        <p className="text-xs text-gray-500">{headerInfo.universidad} — {headerInfo.carrera}</p>
+        <p className="text-[10px] text-gray-400">Generado: {new Date().toLocaleDateString('es-CU')}</p>
+      </div>
+
+      {/* Action Buttons */}
+      <div className="flex items-center justify-end gap-2" data-print-hide>
+        <PrintActions onPrint={handlePrint} onDownloadPDF={handleDownloadPDF} isGenerating={isGenerating} />
+      </div>
+
       {/* Hero Banner */}
       <div className={cn(
         'relative overflow-hidden rounded-2xl p-6 text-white shadow-lg sm:p-8',

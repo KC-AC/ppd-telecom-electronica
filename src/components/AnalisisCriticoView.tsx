@@ -10,6 +10,8 @@ import {
 } from '@/components/ui/select';
 import { BrainCircuit, Loader2, Sparkles, AlertTriangle, CheckCircle2, Lightbulb, RefreshCw } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
+import { usePrint } from '@/hooks/usePrint';
+import PrintActions from '@/components/PrintActions';
 
 interface AnalysisResult {
   success: boolean;
@@ -29,6 +31,10 @@ const focusOptions: { value: AnalysisFocus; label: string; desc: string }[] = [
 
 export default function AnalisisCriticoView() {
   const { cpeData, cdData } = usePPD();
+  const { contentRef, isGenerating, handlePrint, handleDownloadPDF } = usePrint({
+    title: 'Análisis Crítico con IA — Plan del Proceso Docente',
+    filename: 'ppd-analisis-critico',
+  });
   const [focus, setFocus] = useState<AnalysisFocus>('general');
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<AnalysisResult | null>(null);
@@ -108,15 +114,18 @@ export default function AnalisisCriticoView() {
   const selectedFocus = focusOptions.find(f => f.value === focus)!;
 
   return (
-    <div className="space-y-6">
-      <div>
-        <h2 className="text-2xl font-bold text-foreground flex items-center gap-2">
-          <BrainCircuit className="h-7 w-7 text-violet-500" />
-          Análisis Crítico con IA
-        </h2>
-        <p className="mt-1 text-sm text-muted-foreground">
-          Analiza críticamente la correspondencia y coherencia del Plan de Estudios con la ayuda de inteligencia artificial
-        </p>
+    <div ref={contentRef} className="space-y-6">
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
+        <div>
+          <h2 className="text-2xl font-bold text-foreground flex items-center gap-2">
+            <BrainCircuit className="h-7 w-7 text-violet-500" />
+            Análisis Crítico con IA
+          </h2>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Analiza críticamente la correspondencia y coherencia del Plan de Estudios con la ayuda de inteligencia artificial
+          </p>
+        </div>
+        <PrintActions onPrint={handlePrint} onDownloadPDF={handleDownloadPDF} isGenerating={isGenerating} />
       </div>
 
       {/* Configuration */}

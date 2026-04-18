@@ -120,3 +120,96 @@
     @apply bg-background text-foreground;
   }
 }
+
+/* Print Styles */
+@media print {
+  /* Hide non-printable elements */
+  [data-print-hide],
+  .print-hide,
+  .no-print {
+    display: none !important;
+  }
+
+  /* Reset layout for printing */
+  body {
+    background: white !important;
+    color: black !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Remove sidebar and mobile header */
+  .fixed.z-40,
+  .fixed.z-30 {
+    display: none !important;
+  }
+
+  /* Full width content */
+  main {
+    margin-left: 0 !important;
+    padding: 0 !important;
+    max-width: 100% !important;
+  }
+
+  main > div {
+    max-width: 100% !important;
+    padding: 10px !important;
+  }
+
+  /* Card styling */
+  .border.shadow-sm,
+  .border.shadow-md {
+    box-shadow: none !important;
+    border: 1px solid #ddd !important;
+    break-inside: avoid;
+  }
+
+  /* Gradient backgrounds to solid */
+  .bg-gradient-to-r,
+  .bg-gradient-to-br,
+  .bg-gradient-to-l {
+    background: #1e3a5f !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Remove hover effects */
+  * {
+    transition: none !important;
+    transform: none !important;
+  }
+
+  /* Table styling */
+  table {
+    page-break-inside: auto;
+  }
+
+  tr {
+    page-break-inside: avoid;
+  }
+
+  /* Chart containers */
+  .recharts-wrapper,
+  .recharts-surface {
+    max-width: 100% !important;
+    overflow: visible !important;
+  }
+
+  /* Prevent page breaks inside important elements */
+  .space-y-6 > * {
+    page-break-inside: avoid;
+  }
+
+  /* Progress bars */
+  .h-2 {
+    background: #e5e7eb !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Add page margins */
+  @page {
+    margin: 15mm;
+    size: A4;
+  }
+}

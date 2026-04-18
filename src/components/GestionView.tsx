@@ -19,6 +19,8 @@ import {
 } from '@/components/ui/select';
 import { Plus, Pencil, Trash2, Download, Upload, RotateCcw, FolderPlus, FilePlus } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
+import { usePrint } from '@/hooks/usePrint';
+import PrintActions from '@/components/PrintActions';
 
 interface SubjectFormProps {
   mode: 'add' | 'edit';
@@ -138,6 +140,11 @@ function SubjectForm({ mode, cursoTipo, curriculumType, disciplineId: propDiscip
 export default function GestionView() {
   const { activeData, cursoTipo, deleteSubject, deleteDiscipline, exportData, importData, resetData, resetAllData, addDiscipline } = usePPD();
   const { toast } = useToast();
+  const { contentRef, isGenerating, handlePrint, handleDownloadPDF } = usePrint({
+    title: `Gestión del PPD — ${cursoTipo}`,
+    filename: `ppd-gestion-${cursoTipo.toLowerCase()}`,
+    orientation: 'landscape',
+  });
 
   const [curriculumType, setCurriculumType] = useState<CurriculumType>('base');
   const [addSubjectOpen, setAddSubjectOpen] = useState(false);
@@ -190,22 +197,25 @@ export default function GestionView() {
   };
 
   return (
-    <div className="space-y-6">
+    <div ref={contentRef} className="space-y-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h2 className="text-2xl font-bold text-foreground">Gestión del PPD</h2>
           <p className="mt-1 text-sm text-muted-foreground">Añadir, editar y eliminar disciplinas y asignaturas</p>
         </div>
         <div className="flex flex-wrap gap-2">
+          <PrintActions onPrint={handlePrint} onDownloadPDF={handleDownloadPDF} isGenerating={isGenerating} />
+          <div data-print-hide className="flex flex-wrap gap-2">
           <Button variant="outline" size="sm" onClick={handleExport}><Download className="mr-1 h-4 w-4" />Exportar</Button>
           <Button variant="outline" size="sm" onClick={handleImport}><Upload className="mr-1 h-4 w-4" />Importar</Button>
           <Button variant="outline" size="sm" onClick={() => { resetData(cursoTipo); toast({ title: 'Restaurado' }); }}><RotateCcw className="mr-1 h-4 w-4" />Restaurar {cursoTipo}</Button>
           <Button variant="outline" size="sm" onClick={() => { resetAllData(); toast({ title: 'Todo restaurado' }); }}><RotateCcw className="mr-1 h-4 w-4" />Restaurar Todo</Button>
+          </div>
         </div>
       </div>
 
       {/* Type Selectors */}
-      <div className="flex flex-wrap gap-2">
+      <div data-print-hide className="flex flex-wrap gap-2">
         <div className="flex gap-1 rounded-lg bg-muted/50 p-1">
           <Button variant={cursoTipo === 'CPE' ? 'default' : 'ghost'} size="sm" onClick={() => { }} disabled className={cursoTipo === 'CPE' ? 'bg-amber-500 hover:bg-amber-600 text-white' : ''}>
             CPE
@@ -225,7 +235,7 @@ export default function GestionView() {
       </div>
 
       {/* Actions */}
-      <div className="flex gap-2">
+      <div data-print-hide className="flex gap-2">
         <Dialog open={addSubjectOpen} onOpenChange={setAddSubjectOpen}>
           <DialogTrigger asChild>
             <Button className="bg-[#1e3a5f] hover:bg-[#163050]"><FilePlus className="mr-2 h-4 w-4" />Añadir Asignatura</Button>
@@ -264,9 +274,11 @@ export default function GestionView() {
                   <CardTitle className="text-base">{discipline.name}</CardTitle>
                   <span className="text-sm text-muted-foreground">({discipline.totalHours}h · {discipline.laboralHours}h lab)</span>
                 </div>
-                <Button variant="ghost" size="sm" className="text-destructive hover:bg-destructive/10" onClick={() => setDeletingItem({ type: 'discipline', id: discipline.id, name: discipline.name, curriculumType })}>
-                  <Trash2 className="h-4 w-4" />
-                </Button>
+                <div data-print-hide>
+                  <Button variant="ghost" size="sm" className="text-destructive hover:bg-destructive/10" onClick={() => setDeletingItem({ type: 'discipline', id: discipline.id, name: discipline.name, curriculumType })}>
+                    <Trash2 className="h-4 w-4" />
+                  </Button>
+                </div>
               </div>
             </CardHeader>
             <CardContent>
@@ -283,7 +295,7 @@ export default function GestionView() {
                           <p className="text-xs text-muted-foreground">{subject.totalHours}h · {subject.laboralHours}h lab · {subject.practInvestHours}h práct/inv</p>
                         </div>
                       </div>
-                      <div className="flex items-center gap-1">
+                      <div data-print-hide className="flex items-center gap-1">
                         <Button variant="ghost" size="sm" onClick={() => setEditingSubject({ subject, curriculumType, disciplineId: discipline.id })}>
                           <Pencil className="h-4 w-4" />
                         </Button>

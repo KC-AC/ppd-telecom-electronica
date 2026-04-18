@@ -10,8 +10,15 @@ import { Badge } from '@/components/ui/badge';
 import { BarChart3, Activity, TrendingUp, TrendingDown, Scale } from 'lucide-react';
 import ComparativeBarChart from '@/components/charts/ComparativeBarChart';
 import RadarProfileChart from '@/components/charts/RadarProfileChart';
+import { usePrint } from '@/hooks/usePrint';
+import PrintActions from '@/components/PrintActions';
 
 export default function AnalisisView() {
+  const { contentRef, isGenerating, handlePrint, handleDownloadPDF } = usePrint({
+    title: 'Análisis Comparativo CPE vs CD — Plan del Proceso Docente',
+    filename: 'ppd-analisis-comparativo',
+    orientation: 'landscape',
+  });
   const { cpeData, cdData } = usePPD();
 
   const cpeTotals = useMemo(() => ({
@@ -104,12 +111,15 @@ export default function AnalisisView() {
   const radarData = areaData.map(a => ({ name: a.name, cpe: a.cpe, cd: a.cd }));
 
   return (
-    <div className="space-y-6">
-      <div>
-        <h2 className="text-2xl font-bold text-foreground">Análisis Comparativo CPE vs CD</h2>
-        <p className="mt-1 text-sm text-muted-foreground">
-          Comparación entre Curso para Trabajadores (CPE) y Curso Diurno (CD) — Plan &quot;E&quot;
-        </p>
+    <div ref={contentRef} className="space-y-6">
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
+        <div>
+          <h2 className="text-2xl font-bold text-foreground">Análisis Comparativo CPE vs CD</h2>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Comparación entre Curso para Trabajadores (CPE) y Curso Diurno (CD) — Plan &quot;E&quot;
+          </p>
+        </div>
+        <PrintActions onPrint={handlePrint} onDownloadPDF={handleDownloadPDF} isGenerating={isGenerating} />
       </div>
 
       {/* Summary comparison cards */}
